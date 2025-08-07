@@ -1,64 +1,107 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Digital Free Tools</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
-    }
-    .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 20px;
-      background: #fff;
-    }
-    h1 {
-      text-align: center;
-      color: #2c3e50;
-    }
-    .tool {
-      margin: 20px 0;
-    }
-    .tool label, .tool input, .tool textarea, .tool button {
-      display: block;
-      width: 100%;
-      margin-bottom: 10px;
-    }
-    .tool input, .tool textarea {
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    .tool button {
-      padding: 10px;
-      background: #3498db;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .tool button:hover {
-      background: #2980b9;
-    }
-    .output {
-      background: #ecf0f1;
-      padding: 10px;
-      border-radius: 4px;
-      min-height: 40px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VFX Video Generator</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Online Digital Free Tools</h1><div class="tool">
-  <label for="text-uppercase">Convert to UPPERCASE</label>
-  <textarea id="text-uppercase"></textarea>
-  <button onclick="convertUpper()">Convert</button>
-  <div class="output" id="output-uppercase"></div>
-</div>
+    <header>
+        <h1>VFX Video Generator</h1>
+        <p class="subtitle">Create stunning visual effects without any external APIs</p>
+    </header>
 
-<div class="
+    <main>
+        <div class="generator-container">
+            <section class="video-section">
+                <div class="video-container">
+                    <canvas id="videoCanvas"></canvas>
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <div class="video-controls">
+                    <button id="uploadBtn">Upload Video</button>
+                    <button id="startCameraBtn">Use Camera</button>
+                    <button id="stopBtn" disabled>Stop</button>
+                </div>
+            </section>
+
+            <section class="controls-section">
+                <div class="control-group">
+                    <h3>Select Effect</h3>
+                    <div class="effect-options">
+                        <div class="effect-option active" data-effect="none">None</div>
+                        <div class="effect-option" data-effect="glitch">Glitch</div>
+                        <div class="effect-option" data-effect="pixelate">Pixelate</div>
+                        <div class="effect-option" data-effect="invert">Invert</div>
+                        <div class="effect-option" data-effect="grayscale">Grayscale</div>
+                        <div class="effect-option" data-effect="sepia">Sepia</div>
+                        <div class="effect-option" data-effect="edge">Edge Detection</div>
+                        <div class="effect-option" data-effect="blur">Blur</div>
+                        <div class="effect-option" data-effect="sharpen">Sharpen</div>
+                        <div class="effect-option" data-effect="rain">Rain</div>
+                        <div class="effect-option" data-effect="snow">Snow</div>
+                        <div class="effect-option" data-effect="fire">Fire</div>
+                        <div class="effect-option" data-effect="matrix">Matrix</div>
+                        <div class="effect-option" data-effect="neon">Neon</div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Effect Controls</h3>
+                    <div class="slider-control">
+                        <label for="intensitySlider">Intensity: <span id="intensityValue">50</span>%</label>
+                        <input type="range" id="intensitySlider" min="0" max="100" value="50">
+                    </div>
+                    <div class="slider-control">
+                        <label for="speedSlider">Speed: <span id="speedValue">50</span>%</label>
+                        <input type="range" id="speedSlider" min="0" max="100" value="50">
+                    </div>
+                    <div class="color-picker">
+                        <label for="colorPicker">Effect Color:</label>
+                        <input type="color" id="colorPicker" value="#ff0000">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Export Options</h3>
+                    <div class="export-options">
+                        <button id="saveImageBtn">Save as Image</button>
+                        <button id="recordBtn">Record Video</button>
+                        <button id="stopRecordBtn" disabled>Stop Recording</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 VFX Video Generator | All client-side processing | No external APIs used</p>
+    </footer>
+
+    <div class="notification" id="notification"></div>
+    
+    <div class="camera-permission" id="cameraPermission">
+        <div class="permission-box">
+            <h2>Camera Access Required</h2>
+            <p>To use the camera feature, please allow access to your camera.</p>
+            <div class="permission-buttons">
+                <button id="allowCameraBtn">Allow Camera</button>
+                <button id="cancelCameraBtn">Cancel</button>
+            </div>
+            <div class="permission-instructions">
+                <p>If you don't see the permission prompt:</p>
+                <p>1. Check your browser's address bar for a camera icon</p>
+                <p>2. Make sure your browser has camera permissions enabled</p>
+                <p>3. Try refreshing the page and clicking "Allow Camera" again</p>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="video/*" style="display: none;">
+    
+    <script src="script.js"></script>
+</body>
+</html>
